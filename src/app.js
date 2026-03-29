@@ -1,8 +1,9 @@
 import express from "express"
 import cors from "cors"
 
-
 const app=express()
+
+app.use(express.json());
 
 // basic configuration-taking input from user(json format and encoding it) and allowing public(images) folder to be publicly accessable 
 app.use(express.json({limit:"16kb"}));
@@ -21,8 +22,24 @@ app.use(cors({
 // import the routes
 
 import healthCheckRouter from "./routes/healthcheck.routes.js";
+import authRouter from './routes/auth.routes.js';
 
 app.use("/api/v1/healthcheck", healthCheckRouter); 
+app.use("/api/v1/auth", authRouter); 
+
+
+
+app.use((err, req, res, next) => {
+    console.error("ERROR:", err);
+
+    res
+    .status(err.statusCode || 500)
+    .json({
+        success: false,
+        message: err.message || "Internal Server Error",
+        errors: err.errors || []
+    });
+});
 
 
 app.get("/",(req,res)=>{

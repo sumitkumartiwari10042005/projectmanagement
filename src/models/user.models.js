@@ -82,7 +82,7 @@ userSchema.methods.generateAccessToken = function () {
             username: this.username
         },
         process.env.Access_Token_Secret,
-        {expiresIN:process.env.Access_Token_Expiry}
+        {expiresIn:process.env.Access_Token_Expiry}
 
     )
 }
@@ -95,7 +95,7 @@ userSchema.methods.generateRefreshToken = function () {
             username: this.username
         },
         process.env.Refresh_Token_Secret,
-        {expiresIN:process.env.Refresh_Token_Expiry}
+        {expiresIn:process.env.Refresh_Token_Expiry}
 
     )
 }
